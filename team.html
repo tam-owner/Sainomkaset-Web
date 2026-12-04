@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f1f5f9">
+<meta name="robots" content="noindex">
+<title>ผู้ดูแล · Sainom Kaset</title>
+<link rel="icon" href="/logo.jpg">
+<link rel="apple-touch-icon" href="/logo.jpg">
+<style>
+  html,body{margin:0;padding:0;height:100%;background:#f1f5f9;overflow:hidden}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+  #ld{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:system-ui,-apple-system,sans-serif;color:#64748b;font-size:15px;transition:opacity .3s}
+  #ld i{width:38px;height:38px;border-radius:50%;border:4px solid #cbd5e1;border-top-color:#2563eb;animation:s 0.8s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="ld"><i></i><span>กำลังโหลด…</span></div>
+<iframe id="app" title="ผู้ดูแล · Sainom Kaset" allow="clipboard-write; clipboard-read; fullscreen; web-share" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<script>
+(function(){
+  var EXEC="https://script.google.com/macros/s/AKfycbxRULmzugthWC4iQrtzkfZSzJjvI2cU0i4CHECNGpNoSP2UcrWq3KLqZW4_SrJjOw/exec";
+  var view="admin", need=true;
+  var k=(location.hash.match(/[#&]k=([\w-]+)/)||[])[1]||"";
+  if(need&&!k){ document.getElementById("ld").innerHTML='<span>ลิงก์ไม่ถูกต้อง</span>'; return; }
+  var f=document.getElementById("app");
+  f.onload=function(){ var l=document.getElementById("ld"); l.style.opacity=0; setTimeout(function(){ l.remove(); },300); };
+  f.src=EXEC+"?view="+view+(k?"&k="+encodeURIComponent(k):"");
+})();
+</script>
+</body>
+</html>
